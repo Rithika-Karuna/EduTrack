@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduTrack — Student Management System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon" aria-hidden="true">⬡</span>
+        <span class="logo-text">Edu<strong>Track</strong></span>
+      </div>
+      <nav class="header-meta">
+        <span class="stat-badge" id="totalCount">0 Students</span>
+        <button class="btn-outline" id="exportBtn" title="Export table as CSV">
+          ↓ Export CSV
+        </button>
+      </nav>
+    </div>
+    <div class="header-bar"></div>
+  </header>
+  <main class="container">
+    <section class="card form-card" aria-label="Student registration form">
+      <div class="card-header">
+        <h2 class="card-title" id="formTitle">Register Student</h2>
+        <p class="card-sub">Fill in the details below to add a new student record.</p>
+      </div>
+      <input type="hidden" id="editIndex" value="-1" />
+
+      <form id="studentForm" novalidate>
+        <div class="form-grid">
+
+          <div class="field-group">
+            <label for="studentName">Full Name <span class="req">*</span></label>
+            <input
+              type="text"
+              id="studentName"
+              placeholder="e.g. Arjun Krishnamurthy"
+              autocomplete="name"
+              maxlength="80"
+            />
+            <span class="field-error" id="nameError"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="studentEmail">Email Address <span class="req">*</span></label>
+            <input
+              type="email"
+              id="studentEmail"
+              placeholder="e.g. arjun@college.edu"
+              autocomplete="email"
+              maxlength="120"
+            />
+            <span class="field-error" id="emailError"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="studentDept">Department <span class="req">*</span></label>
+            <select id="studentDept">
+              <option value="">— Select Department —</option>
+              <option>Computer Science &amp; Engineering</option>
+              <option>Electronics &amp; Communication</option>
+              <option>Mechanical Engineering</option>
+              <option>Civil Engineering</option>
+              <option>Information Technology</option>
+              <option>Electrical Engineering</option>
+              <option>Biotechnology</option>
+              <option>Business Administration</option>
+            </select>
+            <span class="field-error" id="deptError"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="studentPhone">Phone Number <span class="req">*</span></label>
+            <input
+              type="tel"
+              id="studentPhone"
+              placeholder="e.g. 9876543210"
+              autocomplete="tel"
+              maxlength="15"
+            />
+            <span class="field-error" id="phoneError"></span>
+          </div>
+
+
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="submitBtn">
+            <span class="btn-icon">＋</span> Add Student
+          </button>
+          <button type="button" class="btn-ghost" id="cancelEditBtn" style="display:none;">
+            ✕ Cancel Edit
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+    <section class="card table-card" aria-label="Student records">
+      <div class="table-toolbar">
+        <h2 class="card-title">Student Records</h2>
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search by name, email or department…"
+            aria-label="Search students"
+          />
+        </div>
+      </div>
+
+      <div class="table-wrap" role="region" aria-label="Students table" tabindex="0">
+        <table id="studentsTable">
+          <thead>
+            <tr>
+              <th scope="col" data-col="id">#</th>
+              <th scope="col" data-col="name">Name</th>
+              <th scope="col" data-col="email">Email</th>
+              <th scope="col" data-col="dept">Department</th>
+              <th scope="col" data-col="phone">Phone</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+          </tbody>
+        </table>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">🎓</div>
+        <p>No student records found.<br/>Add one using the form above.</p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>EduTrack &mdash; Student Management System &copy; 2025 &nbsp;|&nbsp; Built with HTML5, CSS3 &amp; JavaScript</p>
+  </footer>
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h3 id="modalTitle">Delete Student?</h3>
+      <p id="modalMsg">This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn-danger" id="confirmDeleteBtn">Yes, Delete</button>
+        <button class="btn-ghost" id="cancelDeleteBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
